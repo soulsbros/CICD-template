@@ -11,6 +11,10 @@ on:
         type: string
         default: ubuntu-latest
         description: "The type of runner to use (optional)"
+      ignore-failed-gate:
+        type: boolean
+        default: false
+        description: "Whether to allow the pipeline to continue on a failed quality gate (optional, default false)"
     secrets:
       SONAR_TOKEN:
         required: true
@@ -22,7 +26,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # 7.0.1
         with:
           fetch-depth: 0
-      - uses: SonarSource/sonarqube-scan-action@22918119ff8e1ca75a623e15c8296b6ea4fbe28f # 8.2.1
+      - uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # 8.5.1
         if: ${{ hashFiles('sonar-project.properties') != '' }}
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
@@ -30,6 +34,6 @@ jobs:
       - uses: SonarSource/sonarqube-quality-gate-action@7a5fffe8e523c40e0c740b6bc2712ab503e52efa # 1.2.1
         if: ${{ hashFiles('sonar-project.properties') != '' }}
         timeout-minutes: 5
-        continue-on-error: true
+        continue-on-error: ${{ inputs.ignore-failed-gate }}
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
