@@ -21,14 +21,14 @@ on:
 
 jobs:
   lint:
-    uses: soulsbros/CICD-template/.github/workflows/node.yml@d789e02e09c758f955692c7d83e81c6e3b3b9958 # 1.1.5
+    uses: soulsbros/CICD-template/.github/workflows/node.yml@fea0405eec0f9c81249177489c86a62aa9a327fa # 1.1.6
 
   build-tags:
     # Build and push the image with the tag name
-    uses: soulsbros/CICD-template/.github/workflows/docker-build.yml@d789e02e09c758f955692c7d83e81c6e3b3b9958 # 1.1.5
+    uses: soulsbros/CICD-template/.github/workflows/docker-build.yml@fea0405eec0f9c81249177489c86a62aa9a327fa # 1.1.6
     if: github.ref_type == 'tag'
     with:
-      image-name: some-org/some-image:${{ github.ref_name }}  # TODO adapt to your needs
+      image-name: some-org/some-image:${{ github.ref_name }} # TODO adapt to your needs
       push: true
     secrets:
       DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
@@ -36,24 +36,24 @@ jobs:
 
   build-branches:
     # Build all branches but push only in main
-    uses: soulsbros/CICD-template/.github/workflows/docker-build.yml@d789e02e09c758f955692c7d83e81c6e3b3b9958 # 1.1.5
+    uses: soulsbros/CICD-template/.github/workflows/docker-build.yml@fea0405eec0f9c81249177489c86a62aa9a327fa # 1.1.6
     if: github.ref_type == 'branch'
     with:
-      image-name: some-org/some-image:latest  # TODO adapt to your needs
+      image-name: some-org/some-image:latest # TODO adapt to your needs
       push: ${{ github.ref_name == 'main' }}
       ping_webhook: ${{ github.ref_name == 'main' }}
     secrets:
       DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
       DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
       WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
-  
+
   # Optional: also build arm64 image on native hardware
   build-branches-arm:
     # Build all branches but push only in main (no ping)
-    uses: soulsbros/CICD-template/.github/workflows/docker-build.yml@d789e02e09c758f955692c7d83e81c6e3b3b9958 # 1.1.5
+    uses: soulsbros/CICD-template/.github/workflows/docker-build.yml@fea0405eec0f9c81249177489c86a62aa9a327fa # 1.1.6
     if: github.ref_type == 'branch'
     with:
-      image-name: some-org/some-image:arm  # TODO adapt to your needs
+      image-name: some-org/some-image:arm # TODO adapt to your needs
       push: ${{ github.ref_name == 'main' }}
       ping_webhook: false
       runner: ubuntu-26.04-arm
@@ -61,13 +61,13 @@ jobs:
       DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
       DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
       WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
-  
+
   # Optional: code roasting
   sonarqube:
-    uses: soulsbros/CICD-template/.github/workflows/sonarqube.yml@d789e02e09c758f955692c7d83e81c6e3b3b9958 # 1.1.5
+    uses: soulsbros/CICD-template/.github/workflows/sonarqube.yml@fea0405eec0f9c81249177489c86a62aa9a327fa # 1.1.6
     if: github.ref_name == 'main'
     with:
-      host-url: https://my-sonar-instance.domain.com  # TODO adapt to your needs
+      host-url: https://my-sonar-instance.domain.com # TODO adapt to your needs
     secrets:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 ```
