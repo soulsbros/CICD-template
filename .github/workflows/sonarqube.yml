@@ -32,8 +32,7 @@ jobs:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_HOST_URL: ${{ inputs.host_url }}
       - uses: SonarSource/sonarqube-quality-gate-action@7a5fffe8e523c40e0c740b6bc2712ab503e52efa # 1.2.1
-        if: ${{ hashFiles('sonar-project.properties') != '' }}
+        if: ${{ hashFiles('sonar-project.properties') != '' && !inputs.ignore_failed_gate }}
         timeout-minutes: 5
-        continue-on-error: ${{ inputs.ignore_failed_gate && true || false }}
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
