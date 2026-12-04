@@ -3,7 +3,7 @@ name: Sonarqube workflow
 on:
   workflow_call:
     inputs:
-      host-url:
+      host_url:
         type: string
         default: https://code.soulsbros.ch
         description: "Path of the Sonarqube instance (optional)"
@@ -11,7 +11,7 @@ on:
         type: string
         default: ubuntu-latest
         description: "The type of runner to use (optional)"
-      ignore-failed-gate:
+      ignore_failed_gate:
         type: boolean
         default: false
         description: "Whether to allow the pipeline to continue on a failed quality gate (optional, default false)"
@@ -30,10 +30,10 @@ jobs:
         if: ${{ hashFiles('sonar-project.properties') != '' }}
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          SONAR_HOST_URL: ${{ inputs.host-url }}
+          SONAR_HOST_URL: ${{ inputs.host_url }}
       - uses: SonarSource/sonarqube-quality-gate-action@7a5fffe8e523c40e0c740b6bc2712ab503e52efa # 1.2.1
         if: ${{ hashFiles('sonar-project.properties') != '' }}
         timeout-minutes: 5
-        continue-on-error: ${{ inputs.ignore-failed-gate }}
+        continue-on-error: ${{ inputs.ignore_failed_gate && true || false }}
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}

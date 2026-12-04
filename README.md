@@ -28,7 +28,7 @@ jobs:
     uses: soulsbros/CICD-template/.github/workflows/docker-build.yml@fea0405eec0f9c81249177489c86a62aa9a327fa # 1.1.6
     if: github.ref_type == 'tag'
     with:
-      image-name: some-org/some-image:${{ github.ref_name }} # TODO adapt to your needs
+      image_name: some-org/some-image:${{ github.ref_name }} # TODO adapt to your needs
       push: true
     secrets:
       DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
@@ -39,7 +39,7 @@ jobs:
     uses: soulsbros/CICD-template/.github/workflows/docker-build.yml@fea0405eec0f9c81249177489c86a62aa9a327fa # 1.1.6
     if: github.ref_type == 'branch'
     with:
-      image-name: some-org/some-image:latest # TODO adapt to your needs
+      image_name: some-org/some-image:latest # TODO adapt to your needs
       push: ${{ github.ref_name == 'main' }}
       ping_webhook: ${{ github.ref_name == 'main' }}
     secrets:
@@ -53,7 +53,7 @@ jobs:
     uses: soulsbros/CICD-template/.github/workflows/docker-build.yml@fea0405eec0f9c81249177489c86a62aa9a327fa # 1.1.6
     if: github.ref_type == 'branch'
     with:
-      image-name: some-org/some-image:arm # TODO adapt to your needs
+      image_name: some-org/some-image:arm # TODO adapt to your needs
       push: ${{ github.ref_name == 'main' }}
       ping_webhook: false
       runner: ubuntu-26.04-arm
@@ -67,7 +67,7 @@ jobs:
     uses: soulsbros/CICD-template/.github/workflows/sonarqube.yml@fea0405eec0f9c81249177489c86a62aa9a327fa # 1.1.6
     if: github.ref_name == 'main'
     with:
-      host-url: https://my-sonar-instance.domain.com # TODO adapt to your needs
+      host_url: https://my-sonar-instance.domain.com # TODO adapt to your needs
     secrets:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 ```

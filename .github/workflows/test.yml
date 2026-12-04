@@ -12,7 +12,7 @@ jobs:
   build-only:
     uses: soulsbros/CICD-template/.github/workflows/docker-build.yml@main
     with:
-      image-name: some-org/some-image
+      image_name: some-org/some-image
       push: false
       dockerfile: Dockerfile-python
     secrets:
@@ -22,7 +22,7 @@ jobs:
   build-only-DHI:
     uses: soulsbros/CICD-template/.github/workflows/docker-build.yml@main
     with:
-      image-name: some-org/some-other-image
+      image_name: some-org/some-other-image
       push: false
       dockerfile: Dockerfile-python-DHI
     secrets:
@@ -32,7 +32,7 @@ jobs:
   build-and-push:
     uses: soulsbros/CICD-template/.github/workflows/docker-build.yml@main
     with:
-      image-name: steeven9/test
+      image_name: steeven9/test
       push: true
       dockerfile: Dockerfile-python
     secrets:
@@ -42,7 +42,7 @@ jobs:
   build-and-push-arm64:
     uses: soulsbros/CICD-template/.github/workflows/docker-build.yml@main
     with:
-      image-name: steeven9/test
+      image_name: steeven9/test
       push: true
       dockerfile: Dockerfile-python
       runner: ubuntu-26.04-arm
@@ -53,7 +53,7 @@ jobs:
   build-and-push-and-ping:
     uses: soulsbros/CICD-template/.github/workflows/docker-build.yml@main
     with:
-      image-name: steeven9/test
+      image_name: steeven9/test
       push: true
       dockerfile: Dockerfile-python
       ping_webhook: true
