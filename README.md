@@ -21,11 +21,11 @@ on:
 
 jobs:
   lint:
-    uses: soulsbros/CICD-template/.github/workflows/node.yml@13ba1a3751fdf2f789bd23146bf742d222034d72 # 1.1.7
+    uses: soulsbros/CICD-template/.github/workflows/node.yml@53b619a6b553770c0978d34f55723d6492b2fcf2 # 1.1.8
 
   build-tags:
     # Build and push the image with the tag name
-    uses: soulsbros/CICD-template/.github/workflows/docker-build.yml@13ba1a3751fdf2f789bd23146bf742d222034d72 # 1.1.7
+    uses: soulsbros/CICD-template/.github/workflows/docker-build.yml@53b619a6b553770c0978d34f55723d6492b2fcf2 # 1.1.8
     if: github.ref_type == 'tag'
     with:
       image_name: some-org/some-image:${{ github.ref_name }} # TODO adapt to your needs
@@ -36,7 +36,7 @@ jobs:
 
   build-branches:
     # Build all branches but push only in main
-    uses: soulsbros/CICD-template/.github/workflows/docker-build.yml@13ba1a3751fdf2f789bd23146bf742d222034d72 # 1.1.7
+    uses: soulsbros/CICD-template/.github/workflows/docker-build.yml@53b619a6b553770c0978d34f55723d6492b2fcf2 # 1.1.8
     if: github.ref_type == 'branch'
     with:
       image_name: some-org/some-image:latest # TODO adapt to your needs
@@ -50,7 +50,7 @@ jobs:
   # Optional: also build arm64 image on native hardware
   build-branches-arm:
     # Build all branches but push only in main (no ping)
-    uses: soulsbros/CICD-template/.github/workflows/docker-build.yml@13ba1a3751fdf2f789bd23146bf742d222034d72 # 1.1.7
+    uses: soulsbros/CICD-template/.github/workflows/docker-build.yml@53b619a6b553770c0978d34f55723d6492b2fcf2 # 1.1.8
     if: github.ref_type == 'branch'
     with:
       image_name: some-org/some-image:arm # TODO adapt to your needs
@@ -64,7 +64,7 @@ jobs:
 
   # Optional: code roasting
   sonarqube:
-    uses: soulsbros/CICD-template/.github/workflows/sonarqube.yml@13ba1a3751fdf2f789bd23146bf742d222034d72 # 1.1.7
+    uses: soulsbros/CICD-template/.github/workflows/sonarqube.yml@53b619a6b553770c0978d34f55723d6492b2fcf2 # 1.1.8
     if: github.ref_name == 'main'
     with:
       host_url: https://my-sonar-instance.domain.com # TODO adapt to your needs
